@@ -24,6 +24,9 @@ class RunOptions:
     max_shows: int | None = None
     refresh: bool = False          # redo showtimes already captured in state.json
     refresh_schedule: bool = False
+    block_streak: int = 3          # this many blocked seat maps in a row -> cool down
+    cooldown: float = 300.0        # first cool-down (seconds); doubles each time
+    max_cooldowns: int = 4         # then stop the run (resume later)
 
 
 async def fetch_schedules(sess: Session, cfg: Config, venues: list[Venue], ropts: RunOptions,
@@ -137,14 +140,45 @@ async def run_scrape(cfg: Config, venues: list[Venue], bopts: BrowserOptions, ro
         stop = asyncio.Event()
         failed: list[tuple[list[Showtime], bool]] = []
         counter = {"n": 0}
+        health = {"streak": 0, "cooldowns": 0, "until": 0.0}
+        loop = asyncio.get_running_loop()
+
+        async def back_off_if_blocked() -> None:
+            """After several blocked seat maps in a row, pause everyone instead of pressing on."""
+            if health["streak"] < ropts.block_streak:
+                if health["until"] > loop.time():
+                    await asyncio.sleep(health["until"] - loop.time())
+                return
+            if health["cooldowns"] >= ropts.max_cooldowns:
+                summary["stopped"] = (f"{ropts.block_streak}+ seat maps in a row were blocked even after "
+                                      f"{ropts.max_cooldowns} cool-downs; stopping to let Fandango's limits reset")
+                log(f"!! STOPPING: {summary['stopped']}")
+                stop.set()
+                return
+            wait = ropts.cooldown * (2 ** health["cooldowns"])
+            health["cooldowns"] += 1
+            health["streak"] = 0
+            health["until"] = loop.time() + wait
+            log(f"~~ {ropts.block_streak} blocked in a row: cooling down {wait / 60:.0f} min "
+                f"(cool-down {health['cooldowns']}/{ropts.max_cooldowns})")
+            await asyncio.sleep(wait)
 
         async def worker(sess: Session, items: list) -> None:
             while items and not stop.is_set():
+                await back_off_if_blocked()
+                if stop.is_set():
+                    return
                 job, want_price = items.pop(0)
                 counter["n"] += 1
-                log(f"[{counter['n']}/{len(queue)}]")
+                log(f"[{counter['n']}/{len(queue)}] {now()[11:]}")
                 try:
                     ok = await _do_job(sess, by_tid, job, want_price, state, log, run_started)
+                    seat_loaded = any(state.seat_ok(s.key) and state.result(s.key)["seat"].get("at", "") >= run_started
+                                      for s in job)
+                    if seat_loaded:
+                        health["streak"], health["cooldowns"] = 0, 0
+                    else:
+                        health["streak"] += 1
                 except ChallengeDetected as e:
                     summary["stopped"] = str(e)
                     log(f"!! STOPPING: {e}. Fandango asked for human verification; not attempting to bypass it.")

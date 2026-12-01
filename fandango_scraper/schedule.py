@@ -68,9 +68,10 @@ class Showtime:
         return self.start_time.strftime("%I:%M %p").lstrip("0")
 
     def price_group(self) -> str:
-        """Shows expected to share a price: same venue, date, film+format, matinee badge."""
+        """Shows expected to share a price: same venue, date, film+format, matinee badge and
+        amenity set (so e.g. "Excluded from 50% off Discount" or "Fan Event" shows stay separate)."""
         return "|".join([self.tid, self.show_date, str(self.variant_id), self.format_label,
-                         "M" if self.matinee_flag else "E"])
+                         "M" if self.matinee_flag else "E", ",".join(sorted(self.amenities))])
 
     def to_dict(self) -> dict:
         return asdict(self)

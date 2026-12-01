@@ -76,6 +76,8 @@ def add_browser_args(p: argparse.ArgumentParser) -> None:
 def add_scope_args(p: argparse.ArgumentParser, dates_required: bool = True) -> None:
     p.add_argument("--config", help="path to config.json (default: the one next to this code)")
     p.add_argument("--venue", action="append", help="TID or part of the venue name; repeatable (default: all enabled)")
+    p.add_argument("--market", action="append", help="only venues in this market (config 'market', e.g. DFW, DC, LV); repeatable")
+    p.add_argument("--skip-venue", action="append", help="leave out venues matching this TID/name; repeatable")
     p.add_argument("--dates", required=dates_required,
                    help="show dates, e.g. 2026-12-31 or 2026-12-26..2026-12-31,2027-01-02")
 
@@ -142,7 +144,7 @@ def cmd_find_theater(a) -> None:
 
 def _scope(a):
     cfg = load_config(a.config)
-    venues = cfg.select_venues(a.venue)
+    venues = cfg.select_venues(a.venue, getattr(a, "market", None), getattr(a, "skip_venue", None))
     return cfg, venues
 
 
@@ -192,6 +194,7 @@ def cmd_run(a) -> None:
         max_shows=a.max_shows,
         refresh=a.refresh,
         refresh_schedule=a.refresh or a.refresh_schedule,
+        cooldown=a.cooldown,
     )
     print(f"Run folder: {out_dir}  (capture date {capture_date:%m/%d/%Y})")
     summary = asyncio.run(run_scrape(cfg, venues, browser_opts(a, out_dir), ropts, state, _log))
@@ -248,6 +251,9 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--refresh", action="store_true", help="redo showtimes already captured in this run folder")
     p.add_argument("--refresh-schedule", action="store_true", help="re-download the schedule even if saved")
     p.add_argument("--no-second-pass", action="store_true", help="don't retry failures at the end of the run")
+    p.add_argument("--cooldown", type=float, default=300,
+                   help="seconds to pause after 3 blocked seat maps in a row; doubles each time, run stops "
+                        "after 4 (default 300)")
     p.add_argument("--xlsx", help="tracker workbook; a COPY with the new rows is written to the run folder")
     p.add_argument("--start-row", type=int, help="first empty row in Showtime Detail, for the paste blocks")
     p.add_argument("--include-unpriced", action="store_true",

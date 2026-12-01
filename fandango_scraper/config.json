@@ -16,6 +16,14 @@
 
   "title_aliases": {},
 
+  "note_amenities": [
+    "(?i)early access",
+    "(?i)fan event",
+    "(?i)excluded from .*discount",
+    "(?i)language|subtitles",
+    "(?i)sensory friendly film"
+  ],
+
   "title_notes": {
     "Avengers: Doomsday": ["Pre-sale"]
   },
@@ -23,7 +31,7 @@
   "formats": [
     {"label": "SKIP: open caption", "patterns": ["(?i)\\bopen caption"], "include": false},
     {"label": "IMAX with Laser",     "patterns": ["(?i)^IMAX with Laser$"], "include": true},
-    {"label": "IMAX 70mm",           "patterns": ["(?i)^IMAX 70\\s?mm"], "include": true},
+    {"label": "IMAX 70mm",           "patterns": ["(?i)^IMAX\\W*70\\s?mm"], "include": true},
     {"label": "IMAX",                "patterns": ["(?i)\\bIMAX\\b"], "include": true},
     {"label": "Dolby Cinema",        "patterns": ["(?i)\\bDolby Cinema\\b"], "include": true},
     {"label": "RealD 3D",            "patterns": ["(?i)\\bRealD 3D\\b"], "include": true, "room_note": true},
@@ -39,6 +47,11 @@
   ],
 
   "venues": [
+    {"name": "AMC NorthPark 15", "tid": "AATZH", "slug": "amc-northpark-15-aatzh", "chain_code": "AMC", "market": "DFW", "associated_site": "", "enabled": true},
+    {"name": "Cinemark Dallas XD and IMAX", "tid": "AACBT", "slug": "cinemark-dallas-xd-and-imax-aacbt", "chain_code": "CNMK", "market": "DFW", "associated_site": "", "enabled": true},
+    {"name": "AMC Mesquite 30", "tid": "AAFLE", "slug": "amc-mesquite-30-aafle", "chain_code": "AMC", "market": "DFW", "associated_site": "", "enabled": true},
+    {"name": "AMC Firewheel 18", "tid": "AATVS", "slug": "amc-firewheel-18-aatvs", "chain_code": "AMC", "market": "DFW", "associated_site": "", "enabled": true},
+    {"name": "AMC Grapevine Mills 24", "tid": "AAEGO", "slug": "amc-grapevine-mills-24-aaego", "chain_code": "AMC", "market": "DFW", "associated_site": "", "enabled": true},
     {
       "name": "AMC The Parks At Arlington 18",
       "tid": "AAQPE",
@@ -46,21 +59,60 @@
       "chain_code": "AMC",
       "associated_site": "",
       "enabled": true,
-      "blocked_seats": {"Dolby Cinema": 6},
+      "blocked_seats": {
+        "Dolby Cinema": 6
+      },
       "price_seats": {
-        "IMAX with Laser": ["A13"],
-        "Dolby Cinema": ["A16"],
-        "Avengers: Doomsday|RealD 3D": ["A8"],
-        "Jumanji: Open World|RealD 3D": ["A6"]
+        "IMAX with Laser": [
+          "A13"
+        ],
+        "Dolby Cinema": [
+          "A16"
+        ],
+        "Avengers: Doomsday|RealD 3D": [
+          "A8"
+        ],
+        "Jumanji: Open World|RealD 3D": [
+          "A6"
+        ]
       },
       "expected_capacity": {
-        "IMAX with Laser": [267],
-        "Dolby Cinema": [189],
-        "RealD 3D": [82, 121, 161, 209]
+        "IMAX with Laser": [
+          267
+        ],
+        "Dolby Cinema": [
+          189
+        ],
+        "RealD 3D": [
+          82,
+          121,
+          161,
+          209
+        ]
       },
       "non_matinee_notes": {
         "IMAX with Laser": "Prices include est. tax, exclude fee"
-      }
-    }
+      },
+      "market": "DFW"
+    },
+    {"name": "AMC Stonebriar 24", "tid": "AAOXJ", "slug": "amc-stonebriar-24-aaoxj", "chain_code": "AMC", "market": "DFW", "associated_site": "", "enabled": true},
+    {"name": "AMC Highland Village 12", "tid": "AAUSF", "slug": "amc-highland-village-12-aausf", "chain_code": "AMC", "market": "DFW", "associated_site": "", "enabled": true},
+    {"name": "Hooky Entertainment Waxahachie + IMAX", "tid": "AAVLR", "slug": "hooky-entertainment-waxahachie-imax-aavlr", "chain_code": "HOOK", "market": "DFW", "associated_site": "", "enabled": true},
+    {"name": "AMC Georgetown 14", "tid": "AAQPV", "slug": "amc-georgetown-14-aaqpv", "chain_code": "AMC", "market": "DC", "associated_site": "", "enabled": true},
+    {"name": "Regal Majestic & IMAX", "tid": "AARON", "slug": "regal-majestic-and-imax-aaron", "chain_code": "REGL", "market": "DC", "associated_site": "", "enabled": true},
+    {"name": "AMC Hoffman Center 22", "tid": "AAPNJ", "slug": "amc-hoffman-center-22-aapnj", "chain_code": "AMC", "market": "DC", "associated_site": "", "enabled": true},
+    {"name": "AMC Tysons Corner 16", "tid": "AATSO", "slug": "amc-tysons-corner-16-aatso", "chain_code": "AMC", "market": "DC", "associated_site": "", "enabled": true},
+    {"name": "AMC Magic Johnson Capital Center 12", "tid": "AASWP", "slug": "amc-magic-johnson-capital-center-12-aaswp", "chain_code": "AMC", "market": "DC", "associated_site": "", "enabled": true},
+    {"name": "AMC Rio Cinemas 18", "tid": "AABXD", "slug": "amc-rio-cinemas-18-aabxd", "chain_code": "AMC", "market": "DC", "associated_site": "", "enabled": true},
+    {"name": "Regal Waugh Chapel & IMAX", "tid": "AAWTF", "slug": "regal-waugh-chapel-and-imax-aawtf", "chain_code": "REGL", "market": "DC", "associated_site": "", "enabled": true},
+    {"name": "AMC Potomac Mills 18", "tid": "AADAR", "slug": "amc-potomac-mills-18-aadar", "chain_code": "AMC", "market": "DC", "associated_site": "", "enabled": true},
+    {"name": "AMC Columbia 14", "tid": "AAREM", "slug": "amc-columbia-14-aarem", "chain_code": "AMC", "market": "DC", "associated_site": "", "enabled": true},
+    {"name": "Regal Fox 4DX & IMAX", "tid": "AAUNS", "slug": "regal-fox-4dx-and-imax-aauns", "chain_code": "REGL", "market": "DC", "associated_site": "", "enabled": true},
+    {"name": "Regal Virginia Gateway & RPX", "tid": "AAXBG", "slug": "regal-virginia-gateway-and-rpx-aaxbg", "chain_code": "REGL", "market": "DC", "associated_site": "", "enabled": true},
+    {"name": "Brenden Las Vegas 14 IMAX & JBX at The Palms", "tid": "AAQEG", "slug": "brenden-las-vegas-14-imax-and-jbx-at-the-palms-aaqeg", "chain_code": "BRND", "market": "LV", "associated_site": "", "enabled": true},
+    {"name": "AMC Town Square 18", "tid": "AAWWV", "slug": "amc-town-square-18-aawwv", "chain_code": "AMC", "market": "LV", "associated_site": "", "enabled": true},
+    {"name": "Regal Aliante", "tid": "AAUZM", "slug": "regal-aliante-aauzm", "chain_code": "REGL", "market": "LV", "associated_site": "", "enabled": true},
+    {"name": "Regal Sunset Station", "tid": "AABUN", "slug": "regal-sunset-station-aabun", "chain_code": "REGL", "market": "LV", "associated_site": "", "enabled": true},
+    {"name": "Regal Red Rock", "tid": "AATYA", "slug": "regal-red-rock-aatya", "chain_code": "REGL", "market": "LV", "associated_site": "", "enabled": true}
   ]
 }

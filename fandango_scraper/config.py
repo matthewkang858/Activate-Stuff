@@ -29,6 +29,7 @@ class Venue:
     slug: str
     chain_code: str = ""
     associated_site: str = ""
+    market: str = ""                 # e.g. DFW / DC / LV, for --market
     enabled: bool = True
     blocked_seats: dict[str, int] = field(default_factory=dict)
     price_seats: dict[str, list[str]] = field(default_factory=dict)
@@ -57,18 +58,31 @@ class Config:
     skip_title_patterns: list[re.Pattern] = field(default_factory=list)
     title_aliases: dict[str, str] = field(default_factory=dict)
     title_notes: dict[str, list[str]] = field(default_factory=dict)
+    note_amenity_patterns: list[re.Pattern] = field(default_factory=list)
 
-    def select_venues(self, wanted: list[str] | None) -> list[Venue]:
-        """Pick venues by TID or case-insensitive name substring; default = all enabled."""
+    def select_venues(self, wanted: list[str] | None, markets: list[str] | None = None,
+                      skip: list[str] | None = None) -> list[Venue]:
+        """Pick venues by TID or case-insensitive name substring; default = all enabled.
+        markets: keep only these markets; skip: drop venues matching these TIDs/names."""
+        def match(v: Venue, w: str) -> bool:
+            return v.tid.lower() == w.lower() or w.lower() in v.name.lower()
+
         if not wanted:
-            return [v for v in self.venues if v.enabled]
-        out = []
-        for w in wanted:
-            hits = [v for v in self.venues
-                    if v.tid.lower() == w.lower() or w.lower() in v.name.lower()]
-            if not hits:
-                raise SystemExit(f"No venue in config matches {w!r}")
-            out.extend(h for h in hits if h not in out)
+            out = [v for v in self.venues if v.enabled]
+        else:
+            out = []
+            for w in wanted:
+                hits = [v for v in self.venues if match(v, w)]
+                if not hits:
+                    raise SystemExit(f"No venue in config matches {w!r}")
+                out.extend(h for h in hits if h not in out)
+        if markets:
+            ms = {m.lower() for m in markets}
+            out = [v for v in out if v.market.lower() in ms]
+        if skip:
+            out = [v for v in out if not any(match(v, w) for w in skip)]
+        if not out:
+            raise SystemExit("No venues selected")
         return out
 
 
@@ -97,6 +111,7 @@ def load_config(path: str | Path | None = None) -> Config:
             slug=v.get("slug") or "",
             chain_code=v.get("chain_code", ""),
             associated_site=v.get("associated_site", ""),
+            market=v.get("market", ""),
             enabled=v.get("enabled", True),
             blocked_seats=v.get("blocked_seats", {}),
             price_seats=v.get("price_seats", {}),
@@ -115,4 +130,5 @@ def load_config(path: str | Path | None = None) -> Config:
         title_aliases=raw.get("title_aliases", {}),
         title_notes={k: ([v] if isinstance(v, str) else list(v))
                      for k, v in raw.get("title_notes", {}).items()},
+        note_amenity_patterns=[re.compile(p) for p in raw.get("note_amenities", [])],
     )

@@ -72,6 +72,7 @@ python -m fandango_scraper run --dates 2026-12-31 --capture-date 2026-11-30 \
 
 - `--dates` takes single dates, ranges and lists: `2026-12-26..2026-12-31,2027-01-02`.
 - `--venue AAQPE` (repeatable) limits the run to some venues. TID or part of the name both work.
+  `--market DFW` (config `market`) and `--skip-venue AAQPE` narrow it further.
 - Results go to `runs/<capture date>/`. **Rerunning the same command resumes**: shows that
   already have a price are skipped, and only failures are retried.
 - `--xlsx` writes a **copy** of the workbook with the new rows appended under the last filled
@@ -85,6 +86,24 @@ python -m fandango_scraper run --dates 2026-12-31 --capture-date 2026-11-30 \
 - `python -m fandango_scraper export --out runs/2026-11-30 --xlsx ...` rebuilds the outputs
   from a run folder without touching Fandango.
 
+### Catchment IMAX run (Dec 2026)
+
+`config.json` has all 25 in-catchment IMAX venues that are on Fandango (`market`: DFW 9,
+DC 11, LV 5). The Smithsonian IMAX theaters and the Maryland Science Center aren't on Fandango.
+
+```bash
+# 1. finish Arlington (12/31 only, same capture date as the rest of its batch); --headed to watch it
+python -m fandango_scraper run --venue AAQPE --dates 2026-12-31 --capture-date 2026-11-30 \
+    --out runs/arlington-1231 --headed --xlsx "<tracker>.xlsx"
+
+# 2. everything else (resumable: rerun the same command after an interruption or a stop)
+python -m fandango_scraper run --skip-venue AAQPE --dates 2026-12-01..2026-12-31 \
+    --out runs/imax-catchment --workers 2 --xlsx "<tracker>.xlsx"
+```
+
+Use `--market DFW` / `DC` / `LV` with separate `--out` folders to run regions as separate jobs.
+Every log line `[n/N] HH:MM:SS` has a timestamp, so the pace is easy to check.
+
 ### Speed / politeness options
 
 | option | default | |
@@ -94,6 +113,7 @@ python -m fandango_scraper run --dates 2026-12-31 --capture-date 2026-11-30 \
 | `--workers` | 1 | parallel browser sessions. Keep at 1–2: more makes blocking worse. |
 | `--delay` | 3 | seconds between showtimes |
 | `--retries` / `--retry-waits` | 4 / `10,30,30,10` | reloads when the seat map shows "not found" (the manual schedule). `--retries 0` turns this off. |
+| `--cooldown` | 300 | after 3 blocked seat maps in a row, pause this many seconds (doubling each time). After 4 cool-downs the run stops; rerun later to resume. |
 | `--headed` | off | show the browser window |
 | `--channel chrome` | | use installed Google Chrome instead of Playwright's Chromium |
 | `--capture-api` | off | save the checkout API responses to `<run>/api_capture/` (useful for switching price reading to JSON later) |

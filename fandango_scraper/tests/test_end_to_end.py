@@ -20,6 +20,10 @@ from fandango_scraper.state import RunState
 from .mock_site import MockSite
 
 FIX = Path(__file__).parent / "fixtures"
+
+
+def ARL(cfg):
+    return cfg.select_venues(["AAQPE"])
 CHROME = os.environ.get("FANDANGO_TEST_CHROMIUM")  # optional explicit browser binary
 
 
@@ -71,7 +75,7 @@ def _make_tracker(path: Path):
 def test_run_every_show(tmp_path, monkeypatch):
     logs = []
     cfg = load_config()
-    venues = cfg.venues
+    venues = ARL(cfg)
     with MockSite() as site:
         # 560115760 = Avengers 3D 10:30 fails once; 560467247 = Dune IMAX 19:45 never loads
         _patched_schedule(monkeypatch, site, fail_ids={560115760}, always_fail={560467247})
@@ -132,17 +136,17 @@ def test_run_group_mode_and_resume(tmp_path, monkeypatch):
         _patched_schedule(monkeypatch, site)
         state = RunState(tmp_path / "state.json")
         ropts = RunOptions(dates=["2026-12-31"], delay=0, price_mode="group")
-        asyncio.run(run_scrape(cfg, cfg.venues, _opts(lambda m: None), ropts, state, lambda m: None))
+        asyncio.run(run_scrape(cfg, ARL(cfg), _opts(lambda m: None), ropts, state, lambda m: None))
         priced = [k for k, v in state.data["results"].items() if v.get("price", {}).get("ok")]
         assert len(priced) == 7   # IMAX M/E, Dolby M/E, Avengers 3D M/E, Jumanji 3D M
-        rows = build_rows(cfg, cfg.venues, state, dt.date(2026, 11, 30), ["2026-12-31"], "group")
+        rows = build_rows(cfg, ARL(cfg), state, dt.date(2026, 11, 30), ["2026-12-31"], "group")
         assert all(r.adult is not None for r in rows)
         reused = [r for r in rows if r.priced_showtime_id != r.showtime_id]
         assert len(reused) == 4 and all(any(n.startswith("Price from ") for n in r.notes) for r in reused)
         # resume: nothing left to do
         logs = []
         state2 = RunState(tmp_path / "state.json")
-        s = asyncio.run(run_scrape(cfg, cfg.venues, _opts(logs.append), ropts, state2, logs.append))
+        s = asyncio.run(run_scrape(cfg, ARL(cfg), _opts(logs.append), ropts, state2, logs.append))
         assert s["jobs"] == 0
 
 
@@ -155,10 +159,27 @@ def test_partial_run_exports_only_priced_rows(tmp_path, monkeypatch):
         state = RunState(tmp_path / "state.json")
         state.data["capture_date"] = "2026-11-30"
         ropts = RunOptions(dates=["2026-12-31"], delay=0, max_shows=3, second_pass=False)
-        asyncio.run(run_scrape(cfg, cfg.venues, _opts(lambda m: None), ropts, state, lambda m: None))
-    export_outputs(cfg, cfg.venues, state, tmp_path, ["2026-12-31"], "every", dt.date(2026, 11, 30), None, 227)
+        asyncio.run(run_scrape(cfg, ARL(cfg), _opts(lambda m: None), ropts, state, lambda m: None))
+    export_outputs(cfg, ARL(cfg), state, tmp_path, ["2026-12-31"], "every", dt.date(2026, 11, 30), None, 227)
     block1 = (tmp_path / "paste_A227_A-J.tsv").read_text().splitlines()
     assert [l.split("\t")[7] for l in block1] == ["09:15", "11:05"]          # failed + not-attempted left out
     assert "=IF($E228" in block1[1]                                            # row numbers stay contiguous
     report = (tmp_path / "report.md").read_text()
     assert "1 showtime(s) without a price and 8 not attempted yet" in report
+
+
+def test_backs_off_then_stops_when_everything_is_blocked(tmp_path, monkeypatch):
+    cfg = load_config()
+    ids = [560467246, 560115760, 573897363, 560467245, 573800386, 560115759]
+    logs = []
+    with MockSite() as site:
+        _patched_schedule(monkeypatch, site, always_fail=set(ids))
+        state = RunState(tmp_path / "state.json")
+        ropts = RunOptions(dates=["2026-12-31"], delay=0, second_pass=False,
+                           block_streak=2, cooldown=0.5, max_cooldowns=1)
+        opts = BrowserOptions(executable_path=CHROME, load_timeout=4, retry_waits=[], log=logs.append)
+        s = asyncio.run(run_scrape(cfg, ARL(cfg), opts, ropts, state, logs.append))
+    assert any("cooling down" in l for l in logs)
+    assert s["stopped"] and "cool-downs" in s["stopped"]
+    attempted = [k for k, v in state.data["results"].items() if "seat" in v]
+    assert len(attempted) == 4      # 2 blocked -> cool-down -> 2 more blocked -> stop

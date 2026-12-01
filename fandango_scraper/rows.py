@@ -116,6 +116,7 @@ def build_rows(cfg: Config, venues: list[Venue], state: RunState, capture_date: 
 
         # ---- Notes, in the order the tracker has been using
         row.notes.extend(cfg.title_notes.get(s.title, []))
+        row.notes.extend(a for a in s.amenities if any(p.search(a) for p in cfg.note_amenity_patterns))
         if seat and blocked_n:
             row.notes.append(f"{blocked_n} wheelchair-row seats blocked")
         if seat and s.room_note:
@@ -179,21 +180,26 @@ def add_checks(cfg: Config, venues: dict[str, Venue], rows: list[Row]) -> None:
                     r.checks.append("price differs from other shows of this film/format/daypart on this date "
                                     f"(usual Adult {_fmt_money(usual[0])})")
 
-    # 3) weekday vs weekend price level (only when exactly two levels are seen)
+    # 3) weekday vs weekend price level: compare each row with the usual weekend and weekday prices
+    #    for the same venue/format/daypart (other levels, e.g. discount Tuesdays, are left alone)
     tiers: dict[tuple, list[Row]] = defaultdict(list)
     for r in priced:
         tiers[(r.venue, r.fmt, r.matinee_flag)].append(r)
     for g in tiers.values():
-        levels = sorted({r.adult for r in g})
-        if len(levels) != 2:
+        wk = Counter(r.adult for r in g if r.day in cfg.weekend_days)
+        wd = Counter(r.adult for r in g if r.day not in cfg.weekend_days)
+        if not wk or not wd:
             continue
-        low, high = levels
+        weekend_p, weekday_p = wk.most_common(1)[0][0], wd.most_common(1)[0][0]
+        if weekend_p == weekday_p:
+            continue
         for r in g:
-            weekend = r.day in cfg.weekend_days
-            if not weekend and r.adult == high:
-                r.checks.append(f"weekend-level price on a {r.day} (Adult {_fmt_money(high)} vs usual {_fmt_money(low)})")
-            elif weekend and r.adult == low:
-                r.checks.append(f"weekday-level price on a {r.day} (Adult {_fmt_money(low)} vs {_fmt_money(high)})")
+            if r.day not in cfg.weekend_days and r.adult == weekend_p:
+                r.checks.append(f"weekend-level price on a {r.day} (Adult {_fmt_money(weekend_p)} vs usual "
+                                f"{_fmt_money(weekday_p)})")
+            elif r.day in cfg.weekend_days and r.adult == weekday_p:
+                r.checks.append(f"weekday-level price on a {r.day} (Adult {_fmt_money(weekday_p)} vs usual "
+                                f"{_fmt_money(weekend_p)})")
 
     # 4) unusual convenience fee
     fees = Counter(r.fee for r in priced if r.fee is not None)
