@@ -1,0 +1,66 @@
+{
+  "_comment": "Venue list and scraping rules. See README.md for what each field does.",
+
+  "capture_method": "Live",
+  "event_type": "Film",
+  "source_label": "Fandango",
+  "evening_cutoff": "17:00",
+  "weekend_days": ["Fri", "Sat", "Sun"],
+
+  "skip_title_patterns": [
+    "(?i)\\blive viewing\\b",
+    "(?i)\\bBTS\\b",
+    "(?i)\\bfathom\\b",
+    "(?i)\\bmet opera\\b"
+  ],
+
+  "title_aliases": {},
+
+  "title_notes": {
+    "Avengers: Doomsday": ["Pre-sale"]
+  },
+
+  "formats": [
+    {"label": "SKIP: open caption", "patterns": ["(?i)\\bopen caption"], "include": false},
+    {"label": "IMAX with Laser",     "patterns": ["(?i)^IMAX with Laser$"], "include": true},
+    {"label": "IMAX 70mm",           "patterns": ["(?i)^IMAX 70\\s?mm"], "include": true},
+    {"label": "IMAX",                "patterns": ["(?i)\\bIMAX\\b"], "include": true},
+    {"label": "Dolby Cinema",        "patterns": ["(?i)\\bDolby Cinema\\b"], "include": true},
+    {"label": "RealD 3D",            "patterns": ["(?i)\\bRealD 3D\\b"], "include": true, "room_note": true},
+    {"label": "3D",                  "patterns": ["(?i)^(Digital )?3D$"], "include": true, "room_note": true},
+    {"label": "RPX",                 "patterns": ["(?i)\\bRPX\\b"], "include": false},
+    {"label": "4DX",                 "patterns": ["(?i)\\b4DX\\b"], "include": false},
+    {"label": "ScreenX",             "patterns": ["(?i)\\bScreenX\\b"], "include": false},
+    {"label": "Cinemark XD",         "patterns": ["(?i)\\bXD\\b"], "include": false},
+    {"label": "D-BOX",               "patterns": ["(?i)\\bD-?BOX\\b"], "include": false},
+    {"label": "Infinity Vision",     "patterns": ["(?i)\\bInfinity Vision\\b"], "include": false},
+    {"label": "XL at AMC",           "patterns": ["(?i)\\bXL at AMC\\b"], "include": false},
+    {"label": "Other premium format","patterns": ["(?i)^Premium Format$"], "include": false}
+  ],
+
+  "venues": [
+    {
+      "name": "AMC The Parks At Arlington 18",
+      "tid": "AAQPE",
+      "slug": "amc-the-parks-at-arlington-18-aaqpe",
+      "chain_code": "AMC",
+      "associated_site": "",
+      "enabled": true,
+      "blocked_seats": {"Dolby Cinema": 6},
+      "price_seats": {
+        "IMAX with Laser": ["A13"],
+        "Dolby Cinema": ["A16"],
+        "Avengers: Doomsday|RealD 3D": ["A8"],
+        "Jumanji: Open World|RealD 3D": ["A6"]
+      },
+      "expected_capacity": {
+        "IMAX with Laser": [267],
+        "Dolby Cinema": [189],
+        "RealD 3D": [82, 121, 161, 209]
+      },
+      "non_matinee_notes": {
+        "IMAX with Laser": "Prices include est. tax, exclude fee"
+      }
+    }
+  ]
+}

@@ -1,0 +1,857 @@
+{
+ "viewModel": {
+  "date": "2026-12-31",
+  "formats": [
+   "IMAX",
+   "Infinity Vision",
+   "Dolby Cinema",
+   "3D"
+  ],
+  "movies": [
+   {
+    "id": 246694,
+    "title": "Jumanji: Open World (2026)",
+    "releaseDate": "2026-12-25",
+    "variants": [
+     {
+      "filmFormatHeader": "3D",
+      "amenityGroups": [
+       {
+        "movieVariantId": 248573,
+        "isDolby": false,
+        "amenities": [
+         {
+          "name": "RealD 3D"
+         },
+         {
+          "name": "Laser at AMC"
+         },
+         {
+          "name": "Reserved seating"
+         },
+         {
+          "name": "Closed caption"
+         },
+         {
+          "name": "Accessibility devices available"
+         }
+        ],
+        "showtimes": [
+         {
+          "date": "1:15p",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-016ffbdd26cd2d4a1767b80226ed3e5b1af51cfe12a83248b342b66834625363",
+          "id": 573800386,
+          "isSoldOut": false,
+          "matineeMessage": "UP TO 15% OFF",
+          "message": null,
+          "screenReaderTime": "1:15 PM",
+          "ticketingDate": "2026-12-31+13:15",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B13%3A15&from=mov_det_showtimes&source=desktop&mid=248573&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-016ffbdd26cd2d4a1767b80226ed3e5b1af51cfe12a83248b342b66834625363"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "filmFormatHeader": "Standard",
+      "amenityGroups": [
+       {
+        "movieVariantId": 246694,
+        "isDolby": false,
+        "amenities": [
+         {
+          "name": "Laser at AMC"
+         },
+         {
+          "name": "Reserved seating"
+         },
+         {
+          "name": "Closed caption"
+         },
+         {
+          "name": "Accessibility devices available"
+         }
+        ],
+        "showtimes": [
+         {
+          "date": "10:00a",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-7f8168d6b089d63ee16a03055b118c93574920524db6433fb21160fa405070e9",
+          "id": 573800385,
+          "isSoldOut": false,
+          "matineeMessage": "20% OFF",
+          "message": null,
+          "screenReaderTime": "10 o'clock AM",
+          "ticketingDate": "2026-12-31+10:00",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B10%3A00&from=mov_det_showtimes&source=desktop&mid=246694&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-7f8168d6b089d63ee16a03055b118c93574920524db6433fb21160fa405070e9"
+         },
+         {
+          "date": "10:45a",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-d07e5476c9521ab3617e5c15890396935e2072f6ae5b9f01f1959e001fb1ead7",
+          "id": 573818640,
+          "isSoldOut": false,
+          "matineeMessage": "20% OFF",
+          "message": null,
+          "screenReaderTime": "10:45 AM",
+          "ticketingDate": "2026-12-31+10:45",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B10%3A45&from=mov_det_showtimes&source=desktop&mid=246694&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-d07e5476c9521ab3617e5c15890396935e2072f6ae5b9f01f1959e001fb1ead7"
+         },
+         {
+          "date": "3:30p",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-81b5dca39e415d4ebfd14dfb0b494965d7e76ae739f6d6d55b0c402659688ad0",
+          "id": 573800388,
+          "isSoldOut": false,
+          "matineeMessage": "20% OFF",
+          "message": null,
+          "screenReaderTime": "3:30 PM",
+          "ticketingDate": "2026-12-31+15:30",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B15%3A30&from=mov_det_showtimes&source=desktop&mid=246694&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-81b5dca39e415d4ebfd14dfb0b494965d7e76ae739f6d6d55b0c402659688ad0"
+         },
+         {
+          "date": "6:45p",
+          "expired": false,
+          "hasMatineeMessage": false,
+          "showtimeHashCode": "v2-ef044d9899e749bf5430b938803647ca60266c7ed8230c0c5ab60d911f9e4a03",
+          "id": 573800387,
+          "isSoldOut": false,
+          "matineeMessage": "",
+          "message": null,
+          "screenReaderTime": "6:45 PM",
+          "ticketingDate": "2026-12-31+18:45",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B18%3A45&from=mov_det_showtimes&source=desktop&mid=246694&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-ef044d9899e749bf5430b938803647ca60266c7ed8230c0c5ab60d911f9e4a03"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 246468,
+    "title": "Mr. Irrelevant (2026)",
+    "releaseDate": "2026-12-25",
+    "variants": [
+     {
+      "filmFormatHeader": "Standard",
+      "amenityGroups": [
+       {
+        "movieVariantId": 246468,
+        "isDolby": false,
+        "amenities": [
+         {
+          "name": "Laser at AMC"
+         },
+         {
+          "name": "Reserved seating"
+         },
+         {
+          "name": "Closed caption"
+         },
+         {
+          "name": "Accessibility devices available"
+         }
+        ],
+        "showtimes": [
+         {
+          "date": "10:15a",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-60a571a6e55d6cfd89029db48bf062c12868e4adf131c358d068b2199114fb0a",
+          "id": 573818645,
+          "isSoldOut": false,
+          "matineeMessage": "20% OFF",
+          "message": "Tickets coming soon. Be sure to check back later!",
+          "screenReaderTime": "10:15 AM",
+          "ticketingDate": "2026-12-31+10:15",
+          "type": "restricted",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B10%3A15&from=mov_det_showtimes&source=desktop&mid=246468&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-60a571a6e55d6cfd89029db48bf062c12868e4adf131c358d068b2199114fb0a"
+         },
+         {
+          "date": "1:30p",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-07abcd422cb04b211dee99d84c78e6d0a543e73305c6bd826d7869e095c65d9f",
+          "id": 573818644,
+          "isSoldOut": false,
+          "matineeMessage": "20% OFF",
+          "message": "Tickets coming soon. Be sure to check back later!",
+          "screenReaderTime": "1:30 PM",
+          "ticketingDate": "2026-12-31+13:30",
+          "type": "restricted",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B13%3A30&from=mov_det_showtimes&source=desktop&mid=246468&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-07abcd422cb04b211dee99d84c78e6d0a543e73305c6bd826d7869e095c65d9f"
+         },
+         {
+          "date": "8:15p",
+          "expired": false,
+          "hasMatineeMessage": false,
+          "showtimeHashCode": "v2-e2c0da1ed0436136c4177c9eceb11d796ad754c2e7cad7a1558cb37410ec20cf",
+          "id": 573818646,
+          "isSoldOut": false,
+          "matineeMessage": "",
+          "message": "Tickets coming soon. Be sure to check back later!",
+          "screenReaderTime": "8:15 PM",
+          "ticketingDate": "2026-12-31+20:15",
+          "type": "restricted",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B20%3A15&from=mov_det_showtimes&source=desktop&mid=246468&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-e2c0da1ed0436136c4177c9eceb11d796ad754c2e7cad7a1558cb37410ec20cf"
+         }
+        ]
+       },
+       {
+        "movieVariantId": 246468,
+        "isDolby": false,
+        "amenities": [
+         {
+          "name": "Laser at AMC"
+         },
+         {
+          "name": "Reserved seating"
+         },
+         {
+          "name": "Open caption"
+         }
+        ],
+        "showtimes": [
+         {
+          "date": "5:00p",
+          "expired": false,
+          "hasMatineeMessage": false,
+          "showtimeHashCode": "v2-348f547200c09c13005bb2be3f38a43075b5026bfac83b8383ee2b7057da7a90",
+          "id": 573818647,
+          "isSoldOut": false,
+          "matineeMessage": "",
+          "message": "Tickets coming soon. Be sure to check back later!",
+          "screenReaderTime": "5 o'clock PM",
+          "ticketingDate": "2026-12-31+17:00",
+          "type": "restricted",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B17%3A00&from=mov_det_showtimes&source=desktop&mid=246468&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-348f547200c09c13005bb2be3f38a43075b5026bfac83b8383ee2b7057da7a90"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 246368,
+    "title": "Werwulf (2026)",
+    "releaseDate": "2026-12-25",
+    "variants": [
+     {
+      "filmFormatHeader": "Standard",
+      "amenityGroups": [
+       {
+        "movieVariantId": 246368,
+        "isDolby": false,
+        "amenities": [
+         {
+          "name": "Laser at AMC"
+         },
+         {
+          "name": "Reserved seating"
+         },
+         {
+          "name": "Closed caption"
+         },
+         {
+          "name": "Accessibility devices available"
+         }
+        ],
+        "showtimes": [
+         {
+          "date": "1:00p",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-d47c00d6a66019a8c2eb0a642e560de66738be0c16c251ee2eef955a4561eb1f",
+          "id": 572764616,
+          "isSoldOut": false,
+          "matineeMessage": "20% OFF",
+          "message": null,
+          "screenReaderTime": "1 o'clock PM",
+          "ticketingDate": "2026-12-31+13:00",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B13%3A00&from=mov_det_showtimes&source=desktop&mid=246368&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-d47c00d6a66019a8c2eb0a642e560de66738be0c16c251ee2eef955a4561eb1f"
+         },
+         {
+          "date": "4:10p",
+          "expired": false,
+          "hasMatineeMessage": false,
+          "showtimeHashCode": "v2-8f6c0499f22003014baa42f406b7f5c0ac6aec9d4fd928830a8c123e27a272ae",
+          "id": 572764615,
+          "isSoldOut": false,
+          "matineeMessage": "",
+          "message": null,
+          "screenReaderTime": "4:10 PM",
+          "ticketingDate": "2026-12-31+16:10",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B16%3A10&from=mov_det_showtimes&source=desktop&mid=246368&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-8f6c0499f22003014baa42f406b7f5c0ac6aec9d4fd928830a8c123e27a272ae"
+         },
+         {
+          "date": "7:15p",
+          "expired": false,
+          "hasMatineeMessage": false,
+          "showtimeHashCode": "v2-b8bfb8d4618361ba9abad67b3f23860c551de550822247389bb9bc5ea63fe5cf",
+          "id": 572764614,
+          "isSoldOut": false,
+          "matineeMessage": "",
+          "message": null,
+          "screenReaderTime": "7:15 PM",
+          "ticketingDate": "2026-12-31+19:15",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B19%3A15&from=mov_det_showtimes&source=desktop&mid=246368&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-b8bfb8d4618361ba9abad67b3f23860c551de550822247389bb9bc5ea63fe5cf"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 242404,
+    "title": "The Angry Birds Movie 3 (2026)",
+    "releaseDate": "2026-12-23",
+    "variants": [
+     {
+      "filmFormatHeader": "Standard",
+      "amenityGroups": [
+       {
+        "movieVariantId": 242404,
+        "isDolby": false,
+        "amenities": [
+         {
+          "name": "Laser at AMC"
+         },
+         {
+          "name": "Reserved seating"
+         },
+         {
+          "name": "Closed caption"
+         },
+         {
+          "name": "Accessibility devices available"
+         }
+        ],
+        "showtimes": [
+         {
+          "date": "1:55p",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-d76a5d716ac2d1192a921ee6f43bf6b8bf62c8e103ef0bea6bee5694859b7f39",
+          "id": 573818643,
+          "isSoldOut": false,
+          "matineeMessage": "20% OFF",
+          "message": "Tickets coming soon. Be sure to check back later!",
+          "screenReaderTime": "1:55 PM",
+          "ticketingDate": "2026-12-31+13:55",
+          "type": "restricted",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B13%3A55&from=mov_det_showtimes&source=desktop&mid=242404&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-d76a5d716ac2d1192a921ee6f43bf6b8bf62c8e103ef0bea6bee5694859b7f39"
+         },
+         {
+          "date": "4:30p",
+          "expired": false,
+          "hasMatineeMessage": false,
+          "showtimeHashCode": "v2-b7d8e1df39740d43b176b0c5fee190054189437d02a15dc271538d8645663d50",
+          "id": 573818641,
+          "isSoldOut": false,
+          "matineeMessage": "",
+          "message": "Tickets coming soon. Be sure to check back later!",
+          "screenReaderTime": "4:30 PM",
+          "ticketingDate": "2026-12-31+16:30",
+          "type": "restricted",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B16%3A30&from=mov_det_showtimes&source=desktop&mid=242404&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-b7d8e1df39740d43b176b0c5fee190054189437d02a15dc271538d8645663d50"
+         },
+         {
+          "date": "7:15p",
+          "expired": false,
+          "hasMatineeMessage": false,
+          "showtimeHashCode": "v2-51d536a1e030c862045fb38cd7eea5b0969674077537411ba9003726522b1965",
+          "id": 573818642,
+          "isSoldOut": false,
+          "matineeMessage": "",
+          "message": "Tickets coming soon. Be sure to check back later!",
+          "screenReaderTime": "7:15 PM",
+          "ticketingDate": "2026-12-31+19:15",
+          "type": "restricted",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B19%3A15&from=mov_det_showtimes&source=desktop&mid=242404&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-51d536a1e030c862045fb38cd7eea5b0969674077537411ba9003726522b1965"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 237176,
+    "title": "Avengers: Doomsday (2026)",
+    "releaseDate": "2026-12-18",
+    "variants": [
+     {
+      "filmFormatHeader": "Premium Format",
+      "amenityGroups": [
+       {
+        "movieVariantId": 237176,
+        "isDolby": false,
+        "amenities": [
+         {
+          "name": "Dolby Cinema @ AMC"
+         },
+         {
+          "name": "Reserved seating"
+         },
+         {
+          "name": "Closed caption"
+         },
+         {
+          "name": "Accessibility devices available"
+         },
+         {
+          "name": "Recliner Seats"
+         },
+         {
+          "name": "Infinity Vision"
+         }
+        ],
+        "showtimes": [
+         {
+          "date": "11:05a",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-f1000bf08dbe8a88e3d0118868fae705f8dea8cc543c41e18c473b24801560a7",
+          "id": 573897363,
+          "isSoldOut": false,
+          "matineeMessage": "UP TO 15% OFF",
+          "message": null,
+          "screenReaderTime": "11:05 AM",
+          "ticketingDate": "2026-12-31+11:05",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B11%3A05&from=mov_det_showtimes&source=desktop&mid=237176&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-f1000bf08dbe8a88e3d0118868fae705f8dea8cc543c41e18c473b24801560a7"
+         },
+         {
+          "date": "2:45p",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-99713f443f715c59a6d8530ca195f898113515ca06b245e38eceb9939bd1aa52",
+          "id": 556252841,
+          "isSoldOut": false,
+          "matineeMessage": "UP TO 15% OFF",
+          "message": null,
+          "screenReaderTime": "2:45 PM",
+          "ticketingDate": "2026-12-31+14:45",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B14%3A45&from=mov_det_showtimes&source=desktop&mid=237176&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-99713f443f715c59a6d8530ca195f898113515ca06b245e38eceb9939bd1aa52"
+         },
+         {
+          "date": "6:30p",
+          "expired": false,
+          "hasMatineeMessage": false,
+          "showtimeHashCode": "v2-4ce211f7098a2e6b15175ea24d50033840084deb931014bf9b7544f1cd579784",
+          "id": 556252840,
+          "isSoldOut": false,
+          "matineeMessage": "",
+          "message": null,
+          "screenReaderTime": "6:30 PM",
+          "ticketingDate": "2026-12-31+18:30",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B18%3A30&from=mov_det_showtimes&source=desktop&mid=237176&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-4ce211f7098a2e6b15175ea24d50033840084deb931014bf9b7544f1cd579784"
+         }
+        ]
+       },
+       {
+        "movieVariantId": 237176,
+        "isDolby": false,
+        "amenities": [
+         {
+          "name": "XL at AMC"
+         },
+         {
+          "name": "Reserved seating"
+         },
+         {
+          "name": "Closed caption"
+         },
+         {
+          "name": "Accessibility devices available"
+         },
+         {
+          "name": "Infinity Vision"
+         }
+        ],
+        "showtimes": [
+         {
+          "date": "11:30a",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-dab3b9afad3c6d712aaa0a3e22541e079e5fade97c7fdaedd42d8846efa66f74",
+          "id": 556252837,
+          "isSoldOut": false,
+          "matineeMessage": "UP TO 15% OFF",
+          "message": null,
+          "screenReaderTime": "11:30 AM",
+          "ticketingDate": "2026-12-31+11:30",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B11%3A30&from=mov_det_showtimes&source=desktop&mid=237176&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-dab3b9afad3c6d712aaa0a3e22541e079e5fade97c7fdaedd42d8846efa66f74"
+         },
+         {
+          "date": "3:15p",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-c7c7c53b05b1e69feb88eb7eb3cf5663a7abb740b9e9bdbeba56296cd10edd8c",
+          "id": 556252838,
+          "isSoldOut": false,
+          "matineeMessage": "UP TO 15% OFF",
+          "message": null,
+          "screenReaderTime": "3:15 PM",
+          "ticketingDate": "2026-12-31+15:15",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B15%3A15&from=mov_det_showtimes&source=desktop&mid=237176&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-c7c7c53b05b1e69feb88eb7eb3cf5663a7abb740b9e9bdbeba56296cd10edd8c"
+         },
+         {
+          "date": "7:00p",
+          "expired": false,
+          "hasMatineeMessage": false,
+          "showtimeHashCode": "v2-f104f0096a9401d8078cf4a23443d1c014a0713e221561e55f72e725d065946d",
+          "id": 556252839,
+          "isSoldOut": false,
+          "matineeMessage": "",
+          "message": null,
+          "screenReaderTime": "7 o'clock PM",
+          "ticketingDate": "2026-12-31+19:00",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B19%3A00&from=mov_det_showtimes&source=desktop&mid=237176&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-f104f0096a9401d8078cf4a23443d1c014a0713e221561e55f72e725d065946d"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "filmFormatHeader": "3D",
+      "amenityGroups": [
+       {
+        "movieVariantId": 246492,
+        "isDolby": false,
+        "amenities": [
+         {
+          "name": "RealD 3D"
+         },
+         {
+          "name": "Laser at AMC"
+         },
+         {
+          "name": "Reserved seating"
+         },
+         {
+          "name": "Closed caption"
+         },
+         {
+          "name": "Accessibility devices available"
+         }
+        ],
+        "showtimes": [
+         {
+          "date": "10:30a",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-0ef2e069489daf8b5617066720a1e6c7e8155931d633502afb1b816ca432645c",
+          "id": 560115760,
+          "isSoldOut": false,
+          "matineeMessage": "UP TO 15% OFF",
+          "message": null,
+          "screenReaderTime": "10:30 AM",
+          "ticketingDate": "2026-12-31+10:30",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B10%3A30&from=mov_det_showtimes&source=desktop&mid=246492&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-0ef2e069489daf8b5617066720a1e6c7e8155931d633502afb1b816ca432645c"
+         },
+         {
+          "date": "2:15p",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-5ac92a0d41781ba92b0788bd87b6621e1ffb6178f25bf3533efc5a13f758d009",
+          "id": 560115759,
+          "isSoldOut": false,
+          "matineeMessage": "UP TO 15% OFF",
+          "message": null,
+          "screenReaderTime": "2:15 PM",
+          "ticketingDate": "2026-12-31+14:15",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B14%3A15&from=mov_det_showtimes&source=desktop&mid=246492&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-5ac92a0d41781ba92b0788bd87b6621e1ffb6178f25bf3533efc5a13f758d009"
+         },
+         {
+          "date": "6:00p",
+          "expired": false,
+          "hasMatineeMessage": false,
+          "showtimeHashCode": "v2-dee1d0104638e38a53d1555568ada3dd6419aff0c393699f5f79af42548230df",
+          "id": 560115758,
+          "isSoldOut": false,
+          "matineeMessage": "",
+          "message": null,
+          "screenReaderTime": "6 o'clock PM",
+          "ticketingDate": "2026-12-31+18:00",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B18%3A00&from=mov_det_showtimes&source=desktop&mid=246492&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-dee1d0104638e38a53d1555568ada3dd6419aff0c393699f5f79af42548230df"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "filmFormatHeader": "Standard",
+      "amenityGroups": [
+       {
+        "movieVariantId": 237176,
+        "isDolby": false,
+        "amenities": [
+         {
+          "name": "Laser at AMC"
+         },
+         {
+          "name": "Reserved seating"
+         },
+         {
+          "name": "Closed caption"
+         },
+         {
+          "name": "Accessibility devices available"
+         }
+        ],
+        "showtimes": [
+         {
+          "date": "12:00p",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-affbdcd7701cec1492a0e5648058be3c7d1f44827b3ac6b1ff09a77e3b0bbc04",
+          "id": 560115763,
+          "isSoldOut": false,
+          "matineeMessage": "20% OFF",
+          "message": null,
+          "screenReaderTime": "12 o'clock PM",
+          "ticketingDate": "2026-12-31+12:00",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B12%3A00&from=mov_det_showtimes&source=desktop&mid=237176&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-affbdcd7701cec1492a0e5648058be3c7d1f44827b3ac6b1ff09a77e3b0bbc04"
+         },
+         {
+          "date": "4:00p",
+          "expired": false,
+          "hasMatineeMessage": false,
+          "showtimeHashCode": "v2-e87b7c5803812abded27e7b7b71435e7a1982228394bc19ee153f5580da495e0",
+          "id": 560115762,
+          "isSoldOut": false,
+          "matineeMessage": "",
+          "message": null,
+          "screenReaderTime": "4 o'clock PM",
+          "ticketingDate": "2026-12-31+16:00",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B16%3A00&from=mov_det_showtimes&source=desktop&mid=237176&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-e87b7c5803812abded27e7b7b71435e7a1982228394bc19ee153f5580da495e0"
+         },
+         {
+          "date": "8:00p",
+          "expired": false,
+          "hasMatineeMessage": false,
+          "showtimeHashCode": "v2-0c02ab8e33d209c77206d79707586a33326516963b678cdd574fcc592ee79dca",
+          "id": 560115761,
+          "isSoldOut": false,
+          "matineeMessage": "",
+          "message": null,
+          "screenReaderTime": "8 o'clock PM",
+          "ticketingDate": "2026-12-31+20:00",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B20%3A00&from=mov_det_showtimes&source=desktop&mid=237176&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-0c02ab8e33d209c77206d79707586a33326516963b678cdd574fcc592ee79dca"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 244800,
+    "title": "Dune: Part Three (2026)",
+    "releaseDate": "2026-12-18",
+    "variants": [
+     {
+      "filmFormatHeader": "Premium Format",
+      "amenityGroups": [
+       {
+        "movieVariantId": 246859,
+        "isDolby": false,
+        "amenities": [
+         {
+          "name": "IMAX"
+         },
+         {
+          "name": "IMAX with Laser"
+         },
+         {
+          "name": "Reserved seating"
+         },
+         {
+          "name": "Closed caption"
+         },
+         {
+          "name": "Accessibility devices available"
+         }
+        ],
+        "showtimes": [
+         {
+          "date": "9:15a",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-1d2cc77bf288a48af2a65683bf76c7ec105a24459d2be82923789feb154feb9c",
+          "id": 560467246,
+          "isSoldOut": false,
+          "matineeMessage": "UP TO 15% OFF",
+          "message": null,
+          "screenReaderTime": "9:15 AM",
+          "ticketingDate": "2026-12-31+09:15",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B09%3A15&from=mov_det_showtimes&source=desktop&mid=246859&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-1d2cc77bf288a48af2a65683bf76c7ec105a24459d2be82923789feb154feb9c"
+         },
+         {
+          "date": "12:45p",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-feb9f33793abe49bf86acce1bbdd77734413cb7187d00a49a4549b36eaa68c82",
+          "id": 560467245,
+          "isSoldOut": false,
+          "matineeMessage": "UP TO 15% OFF",
+          "message": null,
+          "screenReaderTime": "12:45 PM",
+          "ticketingDate": "2026-12-31+12:45",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B12%3A45&from=mov_det_showtimes&source=desktop&mid=246859&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-feb9f33793abe49bf86acce1bbdd77734413cb7187d00a49a4549b36eaa68c82"
+         },
+         {
+          "date": "4:15p",
+          "expired": false,
+          "hasMatineeMessage": false,
+          "showtimeHashCode": "v2-af660d130a53ee14663a4668662f37fcc263853d64fdd3e3539c3e0568b31a24",
+          "id": 560467244,
+          "isSoldOut": false,
+          "matineeMessage": "",
+          "message": null,
+          "screenReaderTime": "4:15 PM",
+          "ticketingDate": "2026-12-31+16:15",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B16%3A15&from=mov_det_showtimes&source=desktop&mid=246859&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-af660d130a53ee14663a4668662f37fcc263853d64fdd3e3539c3e0568b31a24"
+         },
+         {
+          "date": "7:45p",
+          "expired": false,
+          "hasMatineeMessage": false,
+          "showtimeHashCode": "v2-3da6e46cf4cc221147a9b3bc53aa02cbc6a95e75c751c6da3107003050e19dee",
+          "id": 560467247,
+          "isSoldOut": false,
+          "matineeMessage": "",
+          "message": null,
+          "screenReaderTime": "7:45 PM",
+          "ticketingDate": "2026-12-31+19:45",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B19%3A45&from=mov_det_showtimes&source=desktop&mid=246859&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-3da6e46cf4cc221147a9b3bc53aa02cbc6a95e75c751c6da3107003050e19dee"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 246303,
+    "title": "The Debut (2026)",
+    "releaseDate": "2026-12-11",
+    "variants": [
+     {
+      "filmFormatHeader": "Standard",
+      "amenityGroups": [
+       {
+        "movieVariantId": 246303,
+        "isDolby": false,
+        "amenities": [
+         {
+          "name": "Laser at AMC"
+         },
+         {
+          "name": "Reserved seating"
+         },
+         {
+          "name": "Closed caption"
+         },
+         {
+          "name": "Accessibility devices available"
+         }
+        ],
+        "showtimes": [
+         {
+          "date": "11:30a",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-209d7e762260beda95f59173c82e1a658ee7bf246052d5c6fde3198517166499",
+          "id": 573724008,
+          "isSoldOut": false,
+          "matineeMessage": "20% OFF",
+          "message": null,
+          "screenReaderTime": "11:30 AM",
+          "ticketingDate": "2026-12-31+11:30",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B11%3A30&from=mov_det_showtimes&source=desktop&mid=246303&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-209d7e762260beda95f59173c82e1a658ee7bf246052d5c6fde3198517166499"
+         },
+         {
+          "date": "2:15p",
+          "expired": false,
+          "hasMatineeMessage": true,
+          "showtimeHashCode": "v2-f72ee83ceefa85c878ad0084f60f57da4590a21a36fdf3d6a4660175b96f395c",
+          "id": 573724007,
+          "isSoldOut": false,
+          "matineeMessage": "20% OFF",
+          "message": null,
+          "screenReaderTime": "2:15 PM",
+          "ticketingDate": "2026-12-31+14:15",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B14%3A15&from=mov_det_showtimes&source=desktop&mid=246303&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-f72ee83ceefa85c878ad0084f60f57da4590a21a36fdf3d6a4660175b96f395c"
+         },
+         {
+          "date": "4:45p",
+          "expired": false,
+          "hasMatineeMessage": false,
+          "showtimeHashCode": "v2-e25bedf4f43c301767fa83f0828ef120c1e58ae15d3e7a2de1ad7a815319e1ef",
+          "id": 573724006,
+          "isSoldOut": false,
+          "matineeMessage": "",
+          "message": null,
+          "screenReaderTime": "4:45 PM",
+          "ticketingDate": "2026-12-31+16:45",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B16%3A45&from=mov_det_showtimes&source=desktop&mid=246303&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-e25bedf4f43c301767fa83f0828ef120c1e58ae15d3e7a2de1ad7a815319e1ef"
+         },
+         {
+          "date": "7:30p",
+          "expired": false,
+          "hasMatineeMessage": false,
+          "showtimeHashCode": "v2-2bcbb0151597147102094160ab4624d0bb6d63249e35997a3eabe1cb4e7ad637",
+          "id": 573724005,
+          "isSoldOut": false,
+          "matineeMessage": "",
+          "message": null,
+          "screenReaderTime": "7:30 PM",
+          "ticketingDate": "2026-12-31+19:30",
+          "type": "available",
+          "ticketingJumpPageURL": "https://tickets.fandango.com/transaction/ticketing/mobile/jump.aspx?sdate=2026-12-31%2B19%3A30&from=mov_det_showtimes&source=desktop&mid=246303&tid=AAQPE&dfam=webbrowser&showtimehashcode=v2-2bcbb0151597147102094160ab4624d0bb6d63249e35997a3eabe1cb4e7ad637"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
